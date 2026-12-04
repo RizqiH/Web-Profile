@@ -32,7 +32,7 @@ const AboutMe: React.FC<AboutMeProps> = () => {
 
       <div className="flex flex-col lg:flex-row justify-center gap-6 mt-8 text-base text-gray-700 leading-relaxed">
         <p className="max-w-lg">
-          Full Stack Web Developer with 1.5+ years of hands-on contract experience building production-ready web applications using Laravel, PHP, Vue.js, Next.js, React, TypeScript, Node.js, Go, MySQL, and PostgreSQL. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration.
+          Full Stack Web Developer with about 1.5 years of professional experience across internship and contract roles, building production-ready web applications using Laravel, PHP, Vue.js, Next.js, React, TypeScript, Node.js, Go, MySQL, and PostgreSQL. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration. Final-year Informatics student (GPA 3.8/4.00) based in Surabaya, available for full-time onsite work. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration.
         </p>
         <p className="max-w-lg">
           Final-year Informatics student (GPA 3.8/4.00) at Universitas Pembangunan Nasional "Veteran" East Java. Currently based in Surabaya and available for full-time onsite work as well as flexible remote contracts.

@@ -59,7 +59,7 @@ export function createPersonStructuredData(siteURL: string): PersonStructuredDat
     name: 'Muhammad Rizqi Amanan Habibullah',
     jobTitle: 'Full Stack Web Developer',
     description:
-      'Full Stack Web Developer with 1.5+ years of hands-on contract experience building production-ready web applications using Laravel, PHP, Vue.js, Next.js, React, TypeScript, Node.js, Go, MySQL, and PostgreSQL. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration.',
+      'Full Stack Web Developer with about 1.5 years of professional experience across internship and contract roles, building production-ready web applications using Laravel, PHP, Vue.js, Next.js, React, TypeScript, Node.js, Go, MySQL, and PostgreSQL. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration. Final-year Informatics student (GPA 3.8/4.00) based in Surabaya, available for full-time onsite work. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration.',
     url: siteURL,
     image: new URL('/assets/images/fotoku.jpg', siteURL).href,
     sameAs: [
