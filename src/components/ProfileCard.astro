@@ -1,308 +1,205 @@
-<section class="w-full fade-in">
-  <div class="relative flex justify-center items-center gap-10 mb-28 group transition-all duration-500">
-    <div class="relative z-20 -mb-30 rounded-lg overflow-hidden shadow-xl">
-      <img
-        src="assets/images/fotoku.jpg"
-        alt="Muhammad Rizqi Amanan Habibullah - Full Stack Web Developer"
-        class="w-100 h-60 object-cover"
-        loading="lazy"
-      />
-    </div>
-  </div>
+---
+import { Image } from 'astro:assets'
+import {
+  profile,
+  experiences,
+  companyLogos,
+  skillGroups,
+} from '../data/profile'
+---
 
-  <div
-    class="flex flex-col items-center gap-4 text-left text-base text-gray-600 max-w-2xl mx-auto mt-6 md:mt-12 px-8 md:px-12 py-8"
-  >
-    <div class="text-black flex flex-col items-center">
-      <h1 class="text-2xl tracking-tighter font-light lg:text-4xl text-black">
-        Rizqi
+<section class="w-full pt-28 pb-16 px-6 sm:px-8 md:px-12">
+  <div class="max-w-3xl mx-auto">
+    <div class="flex flex-col items-center text-center">
+      <div
+        class="rounded-xl overflow-hidden shadow-md border border-black/10 bg-white mb-6"
+      >
+        <Image
+          src={profile.photo.src}
+          alt={profile.photo.alt}
+          width={354}
+          height={472}
+          loading="eager"
+          fetchpriority="high"
+          class="w-40 sm:w-48 h-52 sm:h-60 object-cover object-top"
+        />
+      </div>
+
+      <h1
+        class="text-2xl sm:text-3xl lg:text-4xl tracking-tight font-light text-gray-900"
+      >
+        {profile.shortName}
       </h1>
-      <h2 class="text-2xl tracking-tighter font-light lg:text-4xl text-black">
-        Profile Website
-      </h2>
+      <p
+        class="text-xs sm:text-sm font-mono uppercase tracking-widest text-gray-700 mt-2"
+      >
+        {profile.role} &bull; {profile.location}
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <a
+          href="/project/"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-black transition-colors duration-200"
+        >
+          View Projects
+        </a>
+        <a
+          href={profile.cvUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 bg-white text-gray-900 border border-gray-500 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors duration-200"
+        >
+          View Resume / CV
+        </a>
+        <a
+          href="/contact/"
+          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-gray-900 hover:underline underline-offset-4 text-sm font-medium"
+        >
+          Contact Me
+        </a>
+      </div>
     </div>
 
-    <div class="flex flex-col lg:flex-row justify-center gap-4 mt-6">
-      <p class="max-w-lg slide-up" style="animation-delay: 0.1s">
-        Full Stack Web Developer with about 1.5 years of professional experience across internship and contract roles, building production-ready web applications using Laravel, PHP, Vue.js, Next.js, React, TypeScript, Node.js, Go, MySQL, and PostgreSQL. Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration. Final-year Informatics student (GPA 3.8/4.00) based in Surabaya, available for full-time onsite work.
-      </p>
-      <p class="max-w-lg slide-up" style="animation-delay: 0.2s">
-        Experienced in Clean Architecture, MVC, RESTful APIs, Docker deployment, and payment gateway integration. Final-year Informatics student (GPA 3.8/4.00) based in Surabaya, available for full-time onsite work.
-      </p>
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 text-left text-base text-gray-800 leading-relaxed"
+    >
+      <p>{profile.summaryLead}</p>
+      <p>{profile.summaryDetail}</p>
     </div>
-  </div>
 
-  <div
-    class="flex flex-col items-center gap-4 text-left text-base text-gray-600 max-w-2xl mx-auto mt-2 md:mt-1-0 px-8 md:px-12 py-8"
-  >
-    <div class="text-black flex flex-col items-center">
-      <h1 class="text-2xl tracking-tighter font-light lg:text-4xl text-black">
+    <div class="my-14 border-t border-gray-400/50"></div>
+
+    <div>
+      <h2
+        class="text-2xl lg:text-3xl tracking-tight font-light text-gray-900 text-center"
+      >
         Experience
-      </h1>
-    </div>
+      </h2>
 
-    <div class="flex flex-col gap-6 mt-6 w-full">
-      <div class="flex flex-col lg:flex-row justify-center gap-4">
-        <p class="max-w-lg slide-up" style="animation-delay: 0.1s">
-          <strong class="text-gray-900">PT. Aksamedia (Remote — Project-Based)</strong> | Sept 2025 - July 2026<br />
-          Full Stack Web Developer (Contract). Built an e-commerce platform with Laravel and Next.js, integrated the Doku Payment Gateway, and developed modular UI components with React/Vue via GitLab code reviews.
-        </p>
-        <p class="max-w-lg slide-up" style="animation-delay: 0.2s">
-          <strong class="text-gray-900">Wootix, a Looyal subsidiary (Onsite)</strong> | Oct 2025 - July 2026<br />
-          Full Stack Web Developer (Contract). Worked on an online event ticketing platform as part of the core engineering team. Built automated ID-card validation using Python OCR (RapidOCR), i18n support, role-based access, and event creator dashboards with Next.js, TypeScript, and Express.
-        </p>
-      </div>
-      <div class="flex flex-col lg:flex-row justify-center gap-4">
-        <p class="max-w-lg slide-up" style="animation-delay: 0.3s">
-          <strong class="text-gray-900">Mark Design Startup (Onsite)</strong> | June 2022 - Dec 2022<br />
-          Web Developer (Internship). Built a responsive company profile website with ReactJS, NodeJS, and MySQL. Wrote 15+ articles for digital platforms and assisted with basic network troubleshooting.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <div
-    class="flex flex-col items-center gap-4 text-left text-base text-gray-600 max-w-2xl mx-auto mt-2 md:mt-1-0 px-8 md:px-12 py-8"
-  >
-    <div class="px-4 sm:px-8 md:px-12 max-w-2xl mx-auto flex flex-wrap justify-center items-center gap-4 sm:gap-6 reveal">
       <div
-        class="p-5 sm:p-8 flex items-center justify-center bg-white rounded-2xl h-24 sm:h-28 w-28 sm:w-36 transition-transform duration-300 hover:scale-105"
+        class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 text-left text-base text-gray-800 leading-relaxed"
       >
-        <img
-          src="assets/images/logo.png"
-          alt="Mark Design Logo"
-          class="max-h-10 sm:max-h-12 max-w-full object-contain rounded-2xl"
-          loading="lazy"
-        />
+        {
+          experiences.map((exp, idx) => (
+            <article
+              class={`bg-white/60 border border-gray-400/40 rounded-xl p-5 ${
+                idx === experiences.length - 1 && experiences.length % 2 === 1
+                  ? 'md:col-span-2'
+                  : ''
+              }`}
+            >
+              <h3 class="font-semibold text-gray-900">
+                {exp.company} ({exp.mode})
+              </h3>
+              <p class="text-xs font-mono text-gray-700 uppercase mt-1">
+                {exp.role} &bull; {exp.period}
+              </p>
+              <p class="text-sm text-gray-800 mt-3">{exp.shortSummary}</p>
+            </article>
+          ))
+        }
       </div>
 
       <div
-        class="p-5 sm:p-8 flex items-center justify-center bg-white rounded-2xl h-24 sm:h-28 w-28 sm:w-36 transition-transform duration-300 hover:scale-105"
+        class="flex flex-wrap justify-center items-center gap-4 sm:gap-6 mt-10"
       >
-        <img
-          src="/assets/images/aksamedia.svg"
-          alt="PT. Aksamedia Mulia Digital Logo"
-          class="max-h-10 sm:max-h-12 max-w-full object-contain"
-          loading="lazy"
-        />
-      </div>
-
-      <div
-        class="p-5 sm:p-8 flex items-center justify-center bg-white rounded-2xl h-24 sm:h-28 w-28 sm:w-36 transition-transform duration-300 hover:scale-105"
-      >
-        <img
-          src="/assets/images/wootix.png"
-          alt="Wootix (Looyal Subsidiary) Logo"
-          class="max-h-7 sm:max-h-9 max-w-full object-contain"
-          loading="lazy"
-        />
+        {
+          companyLogos.map((logo) => (
+            <div class="p-4 sm:p-6 flex items-center justify-center bg-white rounded-2xl border border-black/5 h-24 sm:h-28 w-32 sm:w-40">
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                loading="lazy"
+                class={logo.imgClass}
+              />
+            </div>
+          ))
+        }
       </div>
     </div>
 
-    <div class="text-black flex flex-col items-center">
-      <h1 class="text-2xl tracking-tighter font-light lg:text-4xl text-black">
+    <div class="my-14 border-t border-gray-400/50"></div>
+
+    <div>
+      <h2
+        class="text-2xl lg:text-3xl tracking-tight font-light text-gray-900 text-center"
+      >
         Skills
-      </h1>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        {
+          skillGroups.map((group) => (
+            <div class="w-full">
+              <h3 class="mb-3 font-semibold text-gray-900 text-base">
+                {group.label}
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span class="skill-chip">{item}</span>
+                ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </div>
 
-    <div class="flex flex-col gap-6 mt-6 w-full">
-      <div class="flex flex-col lg:flex-row justify-center gap-6">
-        <div class="max-w-lg w-full slide-up" style="animation-delay: 0.1s">
-          <p class="mb-3 font-semibold text-black">Frontend Technologies:</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-pill">JavaScript</span>
-            <span class="skill-pill">TypeScript</span>
-            <span class="skill-pill">ReactJS</span>
-            <span class="skill-pill">NextJS</span>
-            <span class="skill-pill">VueJS</span>
-            <span class="skill-pill">Svelte</span>
-            <span class="skill-pill">Angular</span>
-            <span class="skill-pill">TailwindCSS</span>
-            <span class="skill-pill">Flutter</span>
-          </div>
-        </div>
-        <div class="max-w-lg w-full slide-up" style="animation-delay: 0.2s">
-          <p class="mb-3 font-semibold text-black">Backend and Frameworks:</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-pill">NodeJS</span>
-            <span class="skill-pill">ExpressJS</span>
-            <span class="skill-pill">Laravel</span>
-            <span class="skill-pill">PHP</span>
-            <span class="skill-pill">Go</span>
-            <span class="skill-pill">Python</span>
-            <span class="skill-pill">Gin</span>
-            <span class="skill-pill">Fiber</span>
-            <span class="skill-pill">Flask</span>
-          </div>
-        </div>
-      </div>
-      <div class="flex flex-col lg:flex-row justify-center gap-6">
-        <div class="max-w-lg w-full slide-up" style="animation-delay: 0.3s">
-          <p class="mb-3 font-semibold text-black">Databases, DevOps and Tools:</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-pill">MySQL</span>
-            <span class="skill-pill">PostgreSQL</span>
-            <span class="skill-pill">Firebase</span>
-            <span class="skill-pill">Redis</span>
-            <span class="skill-pill">MongoDB</span>
-            <span class="skill-pill">Docker</span>
-            <span class="skill-pill">Jenkins</span>
-            <span class="skill-pill">CI/CD</span>
-            <span class="skill-pill">Git</span>
-          </div>
-        </div>
-        <div class="max-w-lg w-full slide-up" style="animation-delay: 0.4s">
-          <p class="mb-3 font-semibold text-black">Architecture and Patterns:</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-pill">Clean Architecture</span>
-            <span class="skill-pill">MVC</span>
-            <span class="skill-pill">Repository Pattern</span>
-            <span class="skill-pill">DDD</span>
-            <span class="skill-pill">Microservices</span>
-            <span class="skill-pill">Atomic Design</span>
-          </div>
-        </div>
-      </div>
+    <div class="mt-14 pt-8 border-t border-gray-400/50 text-center">
+      <a
+        href="/project/"
+        class="projects-link inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 text-lg font-semibold text-gray-900 hover:text-black"
+      >
+        <span>Explore All Projects</span>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </a>
     </div>
   </div>
 </section>
 
-<div class="mb-16"></div>
+<style>
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: #111827;
+    background-color: #e5e7eb;
+    border: 1px solid rgba(17, 24, 39, 0.14);
+    border-radius: 0.375rem;
+    white-space: nowrap;
+  }
 
-<div class="relative z-10 bg-gray-300 max-w-lg w-full mx-auto">
-  <div class="mt-8 py-8 px-6">
-    <div class="text-center">
-      <a href="/project" class="projects-link">
-        <span class="text-xl font-semibold text-gray-900">My Projects</span>
-        <span class="arrow">&rarr;</span>
-      </a>
-    </div>
-  </div>
+  .projects-link {
+    position: relative;
+    text-decoration: none;
+  }
 
-  <style>
-    .skill-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.4rem 0.95rem;
-      font-size: 0.8125rem;
-      line-height: 1.25rem;
-      font-weight: 500;
-      color: #111827;
-      background-color: #e5e7eb;
-      border: 1px solid rgba(0, 0, 0, 0.05);
-      border-radius: 9999px;
-      white-space: nowrap;
-      transition: all 0.2s ease-in-out;
-    }
+  .projects-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 4px;
+    left: 1.25rem;
+    right: 1.25rem;
+    background-color: #111827;
+    transition: width 0.2s ease;
+  }
 
-    .skill-pill:hover {
-      transform: translateY(-2px);
-      background-color: #d1d5db;
-    }
+  .projects-link:hover::after {
+    width: calc(100% - 2.5rem);
+  }
 
-    .fade-in {
-      opacity: 0;
-      animation: simpleFadeIn 0.8s ease forwards;
-    }
+  .projects-link .arrow {
+    transition: transform 0.2s ease;
+    display: inline-block;
+  }
 
-    @keyframes simpleFadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-
-    .slide-up {
-      opacity: 0;
-      transform: translateY(10px);
-      animation: slideUp 0.6s ease forwards;
-    }
-
-    @keyframes slideUp {
-      0% {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .projects-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      position: relative;
-      transition: all 0.3s ease;
-    }
-
-    .projects-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -4px;
-      left: 0;
-      background-color: #374151;
-      transition: width 0.3s ease;
-    }
-
-    .projects-link:hover::after {
-      width: 100%;
-    }
-
-    .projects-link .arrow {
-      font-size: 1.2em;
-      transition: transform 0.3s ease;
-      display: inline-block;
-    }
-
-    .projects-link:hover .arrow {
-      transform: translateX(4px);
-    }
-
-    .projects-link:hover {
-      color: #1f2937;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(10px);
-      transition:
-        opacity 0.5s ease,
-        transform 0.5s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .group:hover {
-      transform: scale(1.03);
-      transition: transform 0.4s ease-in-out;
-    }
-  </style>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const revealElements = document.querySelectorAll('.reveal')
-
-      function checkReveal() {
-        revealElements.forEach((element) => {
-          const elementTop = element.getBoundingClientRect().top
-          const elementVisible = 150
-
-          if (elementTop < window.innerHeight - elementVisible) {
-            element.classList.add('visible')
-          }
-        })
-      }
-
-      window.addEventListener('scroll', checkReveal)
-      checkReveal()
-    })
-  </script>
-</div>
+  .projects-link:hover .arrow {
+    transform: translateX(4px);
+  }
+</style>

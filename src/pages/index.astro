@@ -1,58 +1,29 @@
 ---
-import Navbar from '../components/Navbar.astro'
+import Layout from '../layouts/Layout.astro'
 import ProfileCard from '../components/ProfileCard.astro'
-import Footer from '../components/Footer.astro'
-import SEO from '../components/SEO.astro'
+import { profile } from '../data/profile'
 import {
   createPersonStructuredData,
   createWebSiteStructuredData,
   createWebPageStructuredData,
 } from '../utils/structuredData'
 
-const siteURL = Astro.site || 'https://rizqiamanan.app'
+const siteURL = Astro.site?.href || 'https://rizqiamanan.app/'
 const personData = createPersonStructuredData(siteURL)
 const websiteData = createWebSiteStructuredData(siteURL)
 const pageData = createWebPageStructuredData(
   siteURL,
   '/',
-  'Rizqi Amanan - Full Stack Web Developer Portfolio',
-  'Portfolio website of Muhammad Rizqi Amanan Habibullah, a Full Stack Web Developer with 1.5+ years of contract experience. Explore projects, skills, and experience in modern web technologies.'
+  `${profile.shortName} - ${profile.role} Portfolio`,
+  profile.metaSummary,
 )
 ---
 
-<html lang="en">
-  <head>
-    <SEO
-      title="Rizqi Amanan - Full Stack Web Developer Portfolio"
-      description="Portfolio website of Muhammad Rizqi Amanan Habibullah, a Full Stack Web Developer with 1.5+ years of contract experience specializing in Laravel, Vue.js, Next.js, Go, Node.js, and modern web technologies. Explore projects, skills, and experience."
-      canonicalURL="/"
-      keywords={[
-        'rizqi amanan',
-        'web developer',
-        'full stack developer',
-        'portfolio',
-        'javascript developer',
-        'react developer',
-        'nodejs developer',
-        'laravel developer',
-        'go developer',
-        'surabaya developer',
-        'indonesia developer',
-        'software developer',
-        'frontend developer',
-        'backend developer',
-      ]}
-      structuredData={[personData, websiteData, pageData]}
-    />
-  </head>
-  <body class="bg-gray-300">
-    <Navbar />
-
-    <main class="mt-20">
-      <section class="py-10">
-        <ProfileCard />
-      </section>
-    </main>
-    <Footer />
-  </body>
-</html>
+<Layout
+  title={`${profile.shortName} - ${profile.role} Portfolio`}
+  description={profile.metaSummary}
+  canonicalURL="/"
+  structuredData={[personData, websiteData, pageData]}
+>
+  <ProfileCard />
+</Layout>

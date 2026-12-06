@@ -1,47 +1,163 @@
 ---
-import Navbar from '../components/Navbar.astro'
-import AboutMe from '../components/AboutMe'
-import Footer from '../components/Footer.astro'
-import SEO from '../components/SEO.astro'
+import { Image } from 'astro:assets'
+import Layout from '../layouts/Layout.astro'
+import {
+  profile,
+  experiences,
+  education,
+  certifications,
+} from '../data/profile'
 import { createWebPageStructuredData } from '../utils/structuredData'
 
-const name = 'Muhammad Rizqi Amanan Habibullah'
+const siteURL = Astro.site?.href || 'https://rizqiamanan.app/'
+const pageTitle = `About Me - ${profile.shortName} | ${profile.role}`
+const pageDescription = `${profile.fullName} is a ${profile.role} with about 1.5 years of experience at PT. Aksamedia, Wootix, and Mark Design, building web applications with Laravel, Vue.js, Next.js, Go, and Node.js.`
 
-const siteURL = Astro.site || 'https://rizqiamanan.app'
 const pageData = createWebPageStructuredData(
   siteURL,
-  '/aboutme',
-  'About Me - Rizqi Amanan',
-  'Learn about Muhammad Rizqi Amanan Habibullah, a passionate informatics student and web developer specializing in creative writing, UI/UX design, and full stack web development.'
+  '/aboutme/',
+  pageTitle,
+  pageDescription,
 )
 ---
 
-<html lang="en">
-  <head>
-    <SEO
-      title="About Me - Rizqi Amanan | Full Stack Web Developer"
-      description="About Muhammad Rizqi Amanan Habibullah - Full Stack Web Developer with 1.5+ years of contract experience at PT. Aksamedia and Wootix. Specializing in Laravel, Vue.js, Next.js, Go, Node.js, and modern web technologies."
-      canonicalURL="/aboutme"
-      keywords={[
-        'about rizqi amanan',
-        'web developer bio',
-        'informatics student',
-        'upn veteran jawa timur',
-        'creative writing',
-        'ui ux designer',
-        'full stack developer bio',
-      ]}
-      structuredData={pageData}
-    />
-  </head>
-  <body class="bg-gray-300">
-    <Navbar />
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalURL="/aboutme/"
+  structuredData={pageData}
+>
+  <section class="w-full pt-28 pb-16 px-6 sm:px-8 md:px-12">
+    <div class="w-full max-w-4xl mx-auto">
+      <div class="flex justify-center mb-10">
+        <div
+          class="rounded-xl overflow-hidden shadow-md border border-black/10 bg-white"
+        >
+          <Image
+            src={profile.photo.src}
+            alt={profile.photo.alt}
+            width={354}
+            height={472}
+            loading="eager"
+            fetchpriority="high"
+            class="w-44 sm:w-52 h-56 sm:h-64 object-cover object-top"
+          />
+        </div>
+      </div>
 
-    <main class="mt-24">
-      <section class="py-10">
-        <AboutMe name={name} client:load />
-      </section>
-    </main>
-    <Footer />
-  </body>
-</html>
+      <div class="text-gray-900 flex flex-col items-center text-center">
+        <h1
+          class="text-2xl sm:text-3xl lg:text-4xl tracking-tight font-light text-gray-900"
+        >
+          About {profile.shortName}
+        </h1>
+        <p
+          class="text-xs sm:text-sm font-mono uppercase tracking-widest text-gray-700 mt-2"
+        >
+          {profile.role} &bull; {profile.location}
+        </p>
+      </div>
+
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8 text-base text-gray-800 leading-relaxed"
+      >
+        <p>{profile.summaryLead}</p>
+        <p>{profile.summaryDetail}</p>
+      </div>
+
+      <div class="my-14 border-t border-gray-400/50"></div>
+
+      <div>
+        <h2
+          class="text-2xl lg:text-3xl tracking-tight font-light text-gray-900 text-center mb-8"
+        >
+          Experience
+        </h2>
+
+        <div
+          class="flex flex-col gap-6 w-full max-w-3xl mx-auto text-base text-gray-800"
+        >
+          {
+            experiences.map((exp, idx) => (
+              <article
+                class={`flex flex-col lg:flex-row justify-between gap-6 ${
+                  idx < experiences.length - 1
+                    ? 'pb-6 border-b border-gray-400/40'
+                    : ''
+                }`}
+              >
+                <div class="lg:w-2/5">
+                  <h3 class="font-bold text-gray-900">{exp.company}</h3>
+                  <p class="text-xs font-mono text-gray-700 uppercase mt-1">
+                    {exp.mode} &bull; {exp.period}
+                  </p>
+                  <p class="text-xs font-mono text-gray-900 font-semibold mt-1">
+                    {exp.role}
+                  </p>
+                </div>
+                <div class="lg:w-3/5 text-sm text-gray-800">
+                  <ul class="list-disc ml-5 space-y-1.5">
+                    {exp.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="my-14 border-t border-gray-400/50"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-3xl mx-auto">
+        <div>
+          <h2 class="text-xl tracking-tight font-light text-gray-900 mb-4">
+            Education
+          </h2>
+          <div class="space-y-4 text-sm text-gray-800">
+            {
+              education.map((edu) => (
+                <div>
+                  <h3 class="font-bold text-gray-900">{edu.institution}</h3>
+                  <p class="text-xs font-mono text-gray-700 mt-0.5">
+                    {edu.period}
+                  </p>
+                  <p class="text-gray-800 mt-0.5">{edu.degree}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div>
+          <h2 class="text-xl tracking-tight font-light text-gray-900 mb-4">
+            Certifications
+          </h2>
+          <div class="space-y-3 text-sm text-gray-800">
+            {
+              certifications.map((cert) => (
+                <div>
+                  <h3 class="font-bold text-gray-900">{cert.title}</h3>
+                  <p class="text-xs font-mono text-gray-700 mt-0.5">
+                    {cert.issuer} &bull; {cert.date}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 text-center">
+        <a
+          href="/project/"
+          class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 text-base font-semibold text-gray-900 hover:text-black border-b-2 border-gray-800 hover:border-black transition-colors"
+        >
+          <span>View All Projects</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

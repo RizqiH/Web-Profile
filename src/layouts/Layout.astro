@@ -1,16 +1,47 @@
 ---
-import ProfileCard from '../components/ProfileCard.astro'
+import '../global.css'
+import SEO from '../components/SEO.astro'
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
+
+interface Props {
+  title: string
+  description: string
+  canonicalURL?: string
+  ogImage?: string
+  noIndex?: boolean
+  structuredData?: object | object[]
+}
+
+const {
+  title,
+  description,
+  canonicalURL,
+  ogImage,
+  noIndex = false,
+  structuredData,
+} = Astro.props
 ---
 
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile Page</title>
+    <SEO
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+      ogImage={ogImage}
+      noIndex={noIndex}
+      structuredData={structuredData}
+    />
   </head>
   <body
-    class="bg-gray-100 text-gray-800 min-h-screen flex items-center justify-center"
+    class="bg-gray-300 text-gray-900 min-h-screen flex flex-col antialiased"
   >
-    <ProfileCard />
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Navbar />
+    <main id="main-content" tabindex="-1" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

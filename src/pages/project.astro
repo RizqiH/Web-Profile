@@ -1,48 +1,31 @@
 ---
-import Navbar from '../components/Navbar.astro'
+import Layout from '../layouts/Layout.astro'
 import MyProject from '../components/MyProject.astro'
-import Footer from '../components/Footer.astro'
-import SEO from '../components/SEO.astro'
+import { profile } from '../data/profile'
 import {
   createWebPageStructuredData,
   createPortfolioStructuredData,
 } from '../utils/structuredData'
 
-const siteURL = Astro.site || 'https://rizqiamanan.app'
+const siteURL = Astro.site?.href || 'https://rizqiamanan.app/'
+const pageTitle = `Projects - ${profile.shortName} | Web Development Portfolio`
+const pageDescription =
+  'Web and mobile engineering projects by Rizqi Amanan including Kontena AI, Trading Simulation Platform, Face Verification System, Lab QR Scanner, Animal Mart, and AuctionHub.'
+
 const pageData = createWebPageStructuredData(
   siteURL,
-  '/project',
-  'Projects - Rizqi Amanan Portfolio',
-  'View portfolio projects by Rizqi Amanan including Kontena AI, Trading Simulation, Face Verification, Animal Mart, and more. Built with Next.js, Go, Python, Laravel, and modern web technologies.'
+  '/project/',
+  pageTitle,
+  pageDescription,
 )
-const portfolioData = createPortfolioStructuredData(siteURL)
+const portfolioData = createPortfolioStructuredData()
 ---
 
-<html lang="en">
-  <head>
-    <SEO
-      title="Projects - Rizqi Amanan | Web Development Portfolio"
-      description="Explore web development projects by Rizqi Amanan including AI platforms, e-commerce, trading simulations, and community websites. Built with Next.js, Go, Python, Laravel, Express, TypeScript, and modern frameworks."
-      canonicalURL="/project"
-      keywords={[
-        'rizqi amanan projects',
-        'web development projects',
-        'portfolio projects',
-        'react projects',
-        'nextjs projects',
-        'full stack projects',
-        'laravel projects',
-        'go projects',
-        'python projects',
-        'kontena ai',
-        'trading simulation',
-      ]}
-      structuredData={[pageData, portfolioData]}
-    />
-  </head>
-  <body>
-    <Navbar />
-    <MyProject />
-    <Footer />
-  </body>
-</html>
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalURL="/project/"
+  structuredData={[pageData, portfolioData]}
+>
+  <MyProject />
+</Layout>

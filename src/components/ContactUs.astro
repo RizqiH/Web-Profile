@@ -1,61 +1,93 @@
-<section class="min-h-screen bg-gray-300 pt-28 pb-24 px-6 sm:px-8 md:px-12">
+---
+import { profile } from '../data/profile'
+---
+
+<section class="bg-gray-300 pt-28 pb-24 px-6 sm:px-8 md:px-12">
   <div class="max-w-4xl mx-auto">
     <div class="mb-12">
-      <h1 class="text-3xl sm:text-5xl tracking-tighter font-light text-black">
+      <h1 class="text-3xl sm:text-5xl tracking-tight font-light text-gray-900">
         Contact
       </h1>
-      <p class="text-base sm:text-lg text-gray-700 font-light mt-3 max-w-xl">
-        Have a question, an opportunity, or want to build something together? Drop a message below or reach out directly.
+      <p class="text-base sm:text-lg text-gray-800 font-light mt-3 max-w-xl">
+        Have a question, an opportunity, or want to build something together?
+        Send a message below or reach out directly.
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-start">
       <div class="md:col-span-2 flex flex-col space-y-8">
         <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">Email</p>
-          <a
-            href="mailto:rizkiamanan@gmail.com"
-            class="text-base sm:text-lg font-medium text-black hover:underline underline-offset-4 break-all"
+          <p
+            class="text-xs font-mono uppercase tracking-widest text-gray-700 font-semibold mb-1"
           >
-            rizkiamanan@gmail.com
+            Email
+          </p>
+          <a
+            href={`mailto:${profile.email}`}
+            class="inline-flex items-center min-h-[44px] text-base sm:text-lg font-medium text-gray-900 hover:underline underline-offset-4 break-all"
+          >
+            {profile.email}
           </a>
         </div>
 
         <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">Phone / WhatsApp</p>
-          <a
-            href="tel:+6281217810896"
-            class="text-base sm:text-lg font-medium text-black hover:underline underline-offset-4"
+          <p
+            class="text-xs font-mono uppercase tracking-widest text-gray-700 font-semibold mb-1"
           >
-            +62 812 1781 0896
+            Phone / WhatsApp
+          </p>
+          <a
+            href={profile.phoneHref}
+            class="inline-flex items-center min-h-[44px] text-base sm:text-lg font-medium text-gray-900 hover:underline underline-offset-4"
+          >
+            {profile.phoneDisplay}
           </a>
         </div>
 
         <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">Location</p>
-          <p class="text-base sm:text-lg font-medium text-black">
-            Surabaya, Indonesia
+          <p
+            class="text-xs font-mono uppercase tracking-widest text-gray-700 font-semibold mb-1"
+          >
+            Location
+          </p>
+          <p class="text-base sm:text-lg font-medium text-gray-900">
+            {profile.location}
           </p>
         </div>
 
         <div>
-          <p class="text-xs font-mono uppercase tracking-widest text-gray-500 mb-2">Connect</p>
-          <div class="flex flex-col space-y-2">
+          <p
+            class="text-xs font-mono uppercase tracking-widest text-gray-700 font-semibold mb-2"
+          >
+            Connect
+          </p>
+          <div class="flex flex-col items-start">
             <a
-              href="https://linkedin.com/in/rizki-amanan"
+              href={profile.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-sm font-medium text-gray-800 hover:text-black hover:underline underline-offset-4"
+              class="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-gray-900 hover:underline underline-offset-4"
             >
-              LinkedIn &rarr;
+              <span>LinkedIn</span>
+              <span aria-hidden="true">&nearr;</span>
             </a>
             <a
-              href="https://github.com/RizqiH"
+              href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-sm font-medium text-gray-800 hover:text-black hover:underline underline-offset-4"
+              class="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-gray-900 hover:underline underline-offset-4"
             >
-              GitHub &rarr;
+              <span>GitHub</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a
+              href={profile.socials.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-gray-900 hover:underline underline-offset-4"
+            >
+              <span>Instagram</span>
+              <span aria-hidden="true">&nearr;</span>
             </a>
           </div>
         </div>
@@ -63,52 +95,121 @@
 
       <div class="md:col-span-3">
         <form
+          id="contact-form"
           action="https://formspree.io/f/mzzbgqeb"
           method="POST"
+          novalidate
           class="space-y-6"
         >
+          <div
+            id="form-error-summary"
+            tabindex="-1"
+            hidden
+            role="alert"
+            class="p-4 rounded-lg bg-white border border-red-800 text-red-900 text-sm"
+          >
+          </div>
+
+          <div
+            id="form-success-banner"
+            hidden
+            aria-live="polite"
+            class="p-4 rounded-lg bg-white border border-gray-800 text-gray-900 text-sm"
+          >
+            <p class="font-semibold">Message sent.</p>
+            <p class="mt-1 text-gray-700">
+              Thanks for reaching out. I will reply via email as soon as
+              possible.
+            </p>
+          </div>
+
+          <input
+            type="text"
+            name="_gotcha"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            class="hidden"
+          />
+
           <div>
-            <label for="name" class="block text-xs font-mono uppercase tracking-widest text-gray-600 mb-2">
+            <label
+              for="name"
+              class="block text-xs font-mono uppercase tracking-widest text-gray-800 font-semibold mb-2"
+            >
               Name
             </label>
             <input
               id="name"
               type="text"
               name="name"
+              autocomplete="name"
+              placeholder="Your name"
+              aria-describedby="name-error"
               required
-              class="w-full bg-white/60 border border-gray-400/60 rounded-lg px-4 py-3 text-black text-sm focus:outline-none focus:bg-white focus:border-black transition-colors"
+              class="w-full min-h-[44px] bg-white border border-gray-600 rounded-lg px-4 py-3 text-gray-900 placeholder:text-gray-600 text-sm focus:border-black transition-colors"
             />
+            <p
+              id="name-error"
+              class="mt-1.5 text-xs font-medium text-red-900 hidden"
+              role="alert"
+            >
+            </p>
           </div>
 
           <div>
-            <label for="email" class="block text-xs font-mono uppercase tracking-widest text-gray-600 mb-2">
+            <label
+              for="email"
+              class="block text-xs font-mono uppercase tracking-widest text-gray-800 font-semibold mb-2"
+            >
               Email
             </label>
             <input
               id="email"
               type="email"
               name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-describedby="email-error"
               required
-              class="w-full bg-white/60 border border-gray-400/60 rounded-lg px-4 py-3 text-black text-sm focus:outline-none focus:bg-white focus:border-black transition-colors"
+              class="w-full min-h-[44px] bg-white border border-gray-600 rounded-lg px-4 py-3 text-gray-900 placeholder:text-gray-600 text-sm focus:border-black transition-colors"
             />
+            <p
+              id="email-error"
+              class="mt-1.5 text-xs font-medium text-red-900 hidden"
+              role="alert"
+            >
+            </p>
           </div>
 
           <div>
-            <label for="message" class="block text-xs font-mono uppercase tracking-widest text-gray-600 mb-2">
+            <label
+              for="message"
+              class="block text-xs font-mono uppercase tracking-widest text-gray-800 font-semibold mb-2"
+            >
               Message
             </label>
             <textarea
               id="message"
               name="message"
               rows="5"
+              placeholder="Share details about your project or role..."
+              aria-describedby="message-error"
               required
-              class="w-full bg-white/60 border border-gray-400/60 rounded-lg px-4 py-3 text-black text-sm focus:outline-none focus:bg-white focus:border-black transition-colors resize-y"
+              class="w-full bg-white border border-gray-600 rounded-lg px-4 py-3 text-gray-900 placeholder:text-gray-600 text-sm focus:border-black transition-colors resize-y"
             ></textarea>
+            <p
+              id="message-error"
+              class="mt-1.5 text-xs font-medium text-red-900 hidden"
+              role="alert"
+            >
+            </p>
           </div>
 
           <button
+            id="contact-submit"
             type="submit"
-            class="px-8 py-3 bg-black text-white text-sm font-medium rounded-full hover:bg-gray-800 active:scale-95 transition-all cursor-pointer"
+            class="min-h-[44px] px-7 py-3 bg-gray-900 text-white text-sm font-medium rounded-lg hover:bg-black active:scale-[0.98] disabled:opacity-60 transition-all"
           >
             Send Message
           </button>
@@ -117,3 +218,131 @@
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null
+  const nameInput = document.getElementById('name') as HTMLInputElement | null
+  const emailInput = document.getElementById('email') as HTMLInputElement | null
+  const messageInput = document.getElementById(
+    'message',
+  ) as HTMLTextAreaElement | null
+  const submitBtn = document.getElementById(
+    'contact-submit',
+  ) as HTMLButtonElement | null
+  const summary = document.getElementById('form-error-summary')
+  const successBanner = document.getElementById('form-success-banner')
+
+  function setFieldError(
+    input: HTMLInputElement | HTMLTextAreaElement,
+    errorId: string,
+    message: string,
+  ) {
+    const errorEl = document.getElementById(errorId)
+    if (message) {
+      input.setAttribute('aria-invalid', 'true')
+      input.classList.add('border-red-800')
+      if (errorEl) {
+        errorEl.textContent = message
+        errorEl.classList.remove('hidden')
+      }
+    } else {
+      input.removeAttribute('aria-invalid')
+      input.classList.remove('border-red-800')
+      if (errorEl) {
+        errorEl.textContent = ''
+        errorEl.classList.add('hidden')
+      }
+    }
+  }
+
+  function validateForm() {
+    if (!nameInput || !emailInput || !messageInput) return []
+
+    const errors: Array<{
+      input: HTMLInputElement | HTMLTextAreaElement
+      message: string
+    }> = []
+    const nameVal = nameInput.value.trim()
+    const emailVal = emailInput.value.trim()
+    const msgVal = messageInput.value.trim()
+
+    if (!nameVal) {
+      setFieldError(nameInput, 'name-error', 'Please enter your name.')
+      errors.push({ input: nameInput, message: 'Name is required.' })
+    } else {
+      setFieldError(nameInput, 'name-error', '')
+    }
+
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      setFieldError(
+        emailInput,
+        'email-error',
+        'Please enter a valid email address (for example, you@example.com).',
+      )
+      errors.push({
+        input: emailInput,
+        message: 'Valid email address is required.',
+      })
+    } else {
+      setFieldError(emailInput, 'email-error', '')
+    }
+
+    if (!msgVal) {
+      setFieldError(
+        messageInput,
+        'message-error',
+        'Please enter a message before sending.',
+      )
+      errors.push({ input: messageInput, message: 'Message is required.' })
+    } else {
+      setFieldError(messageInput, 'message-error', '')
+    }
+
+    return errors
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!form || !submitBtn || !summary || !successBanner) return
+
+    summary.hidden = true
+    successBanner.hidden = true
+
+    const errors = validateForm()
+    if (errors.length > 0) {
+      summary.textContent = `${errors.length} field(s) need attention before sending.`
+      summary.hidden = false
+      errors[0].input.focus()
+      return
+    }
+
+    submitBtn.disabled = true
+    submitBtn.textContent = 'Sending message...'
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+          Accept: 'application/json',
+        },
+      })
+
+      if (response.ok) {
+        form.reset()
+        successBanner.hidden = false
+      } else {
+        summary.textContent =
+          'Could not send the message through the form service. Please email rizkiamanan@gmail.com directly.'
+        summary.hidden = false
+      }
+    } catch {
+      summary.textContent =
+        'Network error while sending the message. Please try again or email rizkiamanan@gmail.com directly.'
+      summary.hidden = false
+    } finally {
+      submitBtn.disabled = false
+      submitBtn.textContent = 'Send Message'
+    }
+  })
+</script>
